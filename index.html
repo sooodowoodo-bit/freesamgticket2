@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>FREE SAMG TICKET</title><style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #add8e6;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 30px 20px;
+    width: 80%;
+    max-width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px #ffb6cc;
+}
+
+h1 {
+    color: #ff4081;
+}
+
+.myphoto {
+    width: 200px;
+    height: 200px;
+    max-width: 90vw;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: width 0.4s, height 0.4s;
+}
+
+button {
+    border: none;
+    padding: 13px 30px;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#sasama {
+    background: #add8e6;
+    color: white;
+}
+
+#ayaw {
+    background: #ddd;
+    color: black;
+}
+
+#message {
+    color: #ff4081;
+    font-size: 23px;
+    margin-top: 20px;
+}
+</style></head><body><div class="container"><img src="1st.jpg" id="photo" class="myphoto">
+
+<h1 id="question">Gusto mo sumama magsamG?</h1>
+
+<button id="sasama" onclick="sasamaClick()">sasama</button>
+
+<button id="ayaw" onclick="ayawClick()">ayaw</button>
+
+<h2 id="message"></h2>
+
+</div><script>
+
+let pictureNumber = 1;
+let sasamaCount = 0;
+
+let pictures = [
+    "1st.jpg",
+    "2nd.jpg",
+    "3rd.jpg",
+    "4th.jpg",
+    "5th.jpg",
+    "6th.jpg",
+    "7th.jpg"
+];
+
+let messages = [
+    "Gusto mo sumama magsamG? ",
+    "Libre na namin ayaw mopa? ",
+    "nagiging si woody nako sumama kana ",
+    "Sge tulog muna ako habang nagiisip ka ",
+    "Please sumama kana ",
+    "Nakalbo nako ayaw mo pa din sumama hays ",
+    "SASAMA KA OR SASAMA KA? "
+];
+
+// NO BUTTON: CHANGE PICTURES
+function ayawClick() {
+
+    if (pictureNumber < 7) {
+
+        pictureNumber++;
+
+        let photo = document.getElementById("photo");
+
+        photo.src = pictures[pictureNumber - 1];
+
+        if (pictureNumber === 7) {
+            photo.style.width = "300px";
+            photo.style.height = "300px";
+        }
+
+        document.getElementById("question").innerHTML =
+            messages[pictureNumber - 1];
+    }
+}
+
+// Sasama BUTTON: MOVE 30 TIMES
+function sasamaClick() {
+
+    sasamaCount++;
+
+    let sasama = document.getElementById("sasama");
+
+    // After 30 clicks, show final Sasama screen
+    if (sasamaCount >= 30) {
+
+        let photo = document.getElementById("photo");
+
+        photo.src = "8th.jpg";
+        photo.style.width = "200px";
+        photo.style.height = "200px";
+
+        document.getElementById("question").innerHTML =
+            "CONGRATULATIONS! ❤️";
+
+        document.getElementById("message").innerHTML =
+            "You earned a ticket for free samG! 🥰";
+
+        document.getElementById("sasama").style.display = "none";
+        document.getElementById("ayaw").style.display = "none";
+
+        return;
+    }
+
+    // Move Sasama button randomly
+    sasama.style.position = "fixed";
+
+    let maxX = window.innerWidth - sasama.offsetWidth;
+    let maxY = window.innerHeight - sasama.offsetHeight;
+
+    let randomX = Math.random() * Math.max(0, maxX);
+    let randomY = Math.random() * Math.max(0, maxY);
+
+    sasama.style.left = randomX + "px";
+    sasama.style.top = randomY + "px";
+}
+
+</script></body>
+</html>
